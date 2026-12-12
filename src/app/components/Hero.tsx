@@ -1,74 +1,89 @@
-"use client";
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Hero() {
+const Hero = () => {
   return (
-    <section className="text-white py-10 min-h-[90vh] flex items-center justify-center">
-      <div className="flex flex-col md:flex-row justify-between items-center p-4 md:px-10 lg:px-40 gap-10">
-      
-        <div className="text-left lg:w-1/2">
-          <p>
-            <svg
-              width="100"
-              height="20"
-              viewBox="0 0 100 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0,10 Q12.5,0 25,10 T50,10 T75,10 T100,10"
-                stroke="#fffdf7"
-                strokeWidth="4"
-                fill="none"
-              />
-            </svg>
-          </p>
+    <section className="relative isolate overflow-hidden px-5 py-12 text-white sm:px-8 md:py-16 lg:min-h-[82vh] lg:px-12 lg:py-20">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-32 top-1/2 -z-10 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-[#d85b43]/25 blur-3xl"
+      />
 
-          <h2 className="text-xl m-2 text-white">La Cafette qui rassemble</h2>
-
-          <h2 className="text-5xl md:text-8xl font-bold m-2 text-white">
-            SAVEURS & <br /> DOUCEURS
-          </h2>
-
-          <h3 className="text-xl lg:text-2xl m-2 mb-4 text-white">
-            Le café, c&apos;est bien plus qu&apos;une boisson, c&apos;est un
-            moment de partage et de convivialité.
-          </h3>
-
-          <a
-            href="/contact"
-            className="border-2 bg-[#bb3b2b] hover:border-[#903024] text-white m-2 px-2 py-1 rounded-full uppercase inline-flex items-center"
+      <div className="mx-auto grid min-h-[560px] max-w-[1400px] items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        <div className="relative z-10 flex flex-col items-start">
+          <svg
+            aria-hidden="true"
+            className="mb-5 h-5 w-20 text-cream sm:w-24"
+            viewBox="0 0 100 20"
+            fill="none"
           >
-            <span className="mr-4">🍽️</span>
-            Réservez
-          </a>
+            <path
+              d="M0 10Q12.5 0 25 10T50 10T75 10T100 10"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          </svg>
 
-          <p className="flex justify-end">
-            <svg
-              width="100"
-              height="20"
-              viewBox="0 0 100 20"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M0,10 Q12.5,0 25,10 T50,10 T75,10 T100,10"
-                stroke="#fffdf7"
-                strokeWidth="4"
-                fill="none"
-              />
-            </svg>
+          <p className="text-sm font-bold uppercase tracking-[0.22em] text-white/75 sm:text-base">
+            La Cafette qui rassemble
           </p>
+
+          <h1 className="mt-4 max-w-3xl text-[clamp(3.5rem,9vw,7.5rem)] font-black leading-[0.88] tracking-[-0.055em] text-white">
+            SAVEURS <span className="text-[#f6c6a9]">&amp;</span>
+            <br />
+            DOUCEURS
+          </h1>
+
+          <p className="mt-6 max-w-xl text-lg leading-7 text-white/85 sm:text-xl sm:leading-8">
+            Le café, c&apos;est bien plus qu&apos;une boisson, c&apos;est un moment de
+            partage et de convivialité.
+          </p>
+
+          <Link
+            href="/contact"
+            className="group mt-8 inline-flex items-center gap-3 rounded-full bg-cream px-6 py-3.5 font-bold uppercase tracking-wide text-[#8f2d22] shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:shadow-xl"
+          >
+            <span aria-hidden="true">🍽️</span>
+            Réservez
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#8f2d22] text-cream transition-transform group-hover:translate-x-1">
+              <span aria-hidden="true">↗</span>
+            </span>
+          </Link>
+
+          <svg
+            aria-hidden="true"
+            className="mt-10 h-5 w-20 self-end text-cream sm:w-24 lg:mr-8"
+            viewBox="0 0 100 20"
+            fill="none"
+          >
+            <path
+              d="M0 10Q12.5 0 25 10T50 10T75 10T100 10"
+              stroke="currentColor"
+              strokeWidth="4"
+              strokeLinecap="round"
+            />
+          </svg>
         </div>
 
-        <div className="flex items-center justify-end w-full lg:w-1/2">
+        <div className="relative mx-auto flex aspect-square w-full max-w-[620px] items-center justify-center">
+          <div
+            aria-hidden="true"
+            className="absolute inset-[8%] rounded-full border border-white/10 bg-gradient-to-br from-white/10 to-[#7f261e]/10 shadow-[inset_0_0_70px_rgba(255,255,255,0.06)]"
+          />
           <Image
-            src="/assets/images/burger-hero.png"
-            alt="images"
-            width={600}
-            height={600}
-            className="w-full h-full object-cover rounded-lg"
-            />
+            src="/assets/images/burger.png"
+            alt="Burger maison garni de fromage, légumes frais et steak"
+            width={620}
+            height={400}
+            priority
+            sizes="(max-width: 1024px) 90vw, 48vw"
+            className="relative z-10 h-auto w-full object-contain drop-shadow-[0_30px_35px_rgba(63,16,10,0.28)] transition-transform duration-700 hover:scale-[1.03]"
+          />
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default Hero;

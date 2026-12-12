@@ -1,234 +1,177 @@
 "use client";
 
-import React, { useState } from 'react';
-import Image from 'next/image';
+import React, { useState } from "react";
+import Image from "next/image";
+
+const menuSections = {
+  specialites: [
+    {
+      name: "Chawama Cheddar",
+      description:
+        "Un mélange généreux de viande de bœuf hachée, de frites et de légumes frais.",
+      price: "2 000 FCFA",
+      image: "/assets/images/food1.jpg",
+      rating: 5,
+    },
+    {
+      name: "Pasta Carne",
+      description: "Spaghetti et légumes frais, accompagnés de sauce tomate.",
+      price: "600 FCFA",
+      image: "/assets/images/food6.jpg",
+      rating: 4,
+    },
+    {
+      name: "Salade Antoinaise",
+      description:
+        "Une salade composée de légumes frais, d’œuf, de sauce onctueuse et de viande.",
+      price: "1 500 FCFA",
+      image: "/assets/images/food8.jpg",
+      rating: 3,
+    },
+    {
+      name: "Tortilla de Antonio",
+      description:
+        "Omelette aux frites de pomme de terre, enrobées de sauce et d’herbes.",
+      price: "2 500 FCFA",
+      image: "/assets/images/foodneuf.jpg",
+      rating: 5,
+    },
+  ],
+  cocktails: [
+    {
+      name: "Cocktail au raisin",
+      description:
+        "Un mélange rafraîchissant de raisin frais, de jus d’orange et de menthe.",
+      price: "2 000 FCFA",
+      image: "/assets/images/coktail-raisin.jpg",
+      rating: 5,
+    },
+    {
+      name: "Cocktail à l’ananas",
+      description: "Un cocktail tropical rafraîchissant à base d’ananas frais.",
+      price: "2 000 FCFA",
+      image: "/assets/images/ananas.jpg",
+      rating: 4,
+    },
+    {
+      name: "Cocktail à la pastèque",
+      description:
+        "Un cocktail frais et léger, préparé avec de la pastèque juteuse.",
+      price: "1 500 FCFA",
+      image: "/assets/images/pasteque.jpg",
+      rating: 3,
+    },
+    {
+      name: "Cocktail à la fraise",
+      description:
+        "Un délicieux mélange de fraises fraîches et de jus de fruits.",
+      price: "2 500 FCFA",
+      image: "/assets/images/coktail.jpg",
+      rating: 5,
+    },
+  ],
+};
+
+type MenuSection = keyof typeof menuSections;
+
+const tabs: { id: MenuSection; label: string }[] = [
+  { id: "specialites", label: "Nos spécialités" },
+  { id: "cocktails", label: "Cocktails" },
+];
 
 const StaticMenuShowcase: React.FC = () => {
-  const [activeSection, setActiveSection] = useState<'specialites' | 'cocktails'>('specialites');
-
-  const renderStars = (filled: number, total: number) => {
-    const stars = [];
-    const colorClass = "text-[#bb3b2b]";
-    const emptyColorClass = "text-gray-300";
-
-    for (let i = 0; i < filled; i++) {
-      stars.push(<span key={`filled-${i}`} className={colorClass}>&#9733;</span>);
-    }
-    for (let i = 0; i < total - filled; i++) {
-      stars.push(<span key={`empty-${i}`} className={emptyColorClass}>&#9734;</span>);
-    }
-    return stars;
-  };
+  const [activeSection, setActiveSection] = useState<MenuSection>("specialites");
+  const items = menuSections[activeSection];
 
   return (
-    <section className="text-white p-10 bg-[#bb3b2b]">
-      {/* Menu de navigation (onglets) */}
-      <nav>
-        <ul className="flex justify-start text-2xl gap-4 m-4 sm:m-6 lg:m-8">
-          <li
-            className={`border-b-0 hover:border-b-2 hover:border-white transition-all duration-300 cursor-pointer font-bold text-white ${
-              activeSection === 'specialites' ? 'border-b-2 border-white' : ''
-            }`}
-            onClick={() => setActiveSection('specialites')}
+    <section className="bg-[#bb3b2b] px-5 py-14 text-white sm:px-8 md:py-20">
+      <div className="mx-auto max-w-[1280px]">
+        <div className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-2 text-sm font-bold uppercase tracking-[0.22em] text-white/70">
+              Préparé avec soin
+            </p>
+            <h2 className="text-3xl font-black tracking-tight sm:text-4xl lg:text-5xl">
+              Les favoris de la maison
+            </h2>
+          </div>
+
+          <div
+            aria-label="Catégories du menu"
+            className="flex w-fit rounded-full border border-white/20 bg-[#8f2d22]/50 p-1"
+            role="tablist"
           >
-            <span>Nos sp&eacute;cialit&eacute;s</span>
-          </li>
-          <li
-            className={`border-b-0 hover:border-b-2 hover:border-white transition-all duration-300 cursor-pointer font-amatic font-bold text-cream ${
-              activeSection === 'cocktails' ? 'border-b-2 border-white' : ''
-            }`}
-            onClick={() => setActiveSection('cocktails')}
-          >
-            <span>Cocktails</span>
-          </li>
-        </ul>
-      </nav>
-
-      {/* Nos spécialités */}
-      <aside id="specialites" className={`mt-8 w-full ${activeSection === 'specialites' ? '' : 'hidden'}`}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
-          {/* Item 1: Chawama Cheddar */}
-          <div className="flex flex-col sm:flex-row bg-cream p-4 rounded-lg w-full items-center">
-            <Image
-              src="/assets/images/food1.jpg"
-              alt="Chawama Cheddar"
-              width={160}
-              height={160}
-              unoptimized
-              className="w-full sm:w-40 h-40 object-cover rounded-lg mb-4 sm:mb-0 sm:mr-4"
-            />
-            <div className="w-full text-center sm:text-left">
-              <h3 className="text-2xl font-bold text-[#bb3b2b]">Chawama Cheddar</h3>
-              <p className="text-gray-600 text-lg">
-                D&eacute;couvrez notre chawama, un m&eacute;lange de viande de boeuf hach&eacute;, frites, et de l&eacute;gumes frais.
-              </p>
-              <div className="flex justify-between items-center mt-2">
-                <span className="bg-[#bb3b2b] text-white px-3 py-1 rounded-full font-bold">2000 FCFA</span>
-                <div className="flex text-2xl">{renderStars(5, 5)}</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Item 2: Pasta Carne */}
-          <div className="flex flex-col sm:flex-row bg-cream p-4 rounded-lg w-full items-center">
-            <Image
-              src="/assets/images/food6.jpg"
-              alt="Pasta Carne"
-              width={160}
-              height={160}
-              unoptimized
-              className="w-full sm:w-40 h-40 object-cover rounded-lg mb-4 sm:mb-0 sm:mr-4"
-            />
-            <div className="w-full text-center sm:text-left">
-              <h3 className="text-2xl font-bold text-[#bb3b2b]">Pasta Carne</h3>
-              <p className="text-gray-600 text-lg">
-                Spaghetti et l&eacute;gumes frais, accompagn&eacute;s de sauce tomate.
-              </p>
-              <div className="flex justify-between items-center mt-2">
-                <span className="bg-[#bb3b2b] text-white px-3 py-1 rounded-full font-bold">600 FCFA</span>
-                <div className="flex text-2xl">{renderStars(4, 5)}</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Item 3: Salade Antoinaise */}
-          <div className="flex flex-col sm:flex-row bg-cream p-4 rounded-lg w-full items-center">
-            <Image
-              src="/assets/images/food8.jpg"
-              alt="Salade Antoinaise"
-              width={160}
-              height={160}
-              unoptimized
-              className="w-full sm:w-40 h-40 object-cover rounded-lg mb-4 sm:mb-0 sm:mr-4"
-            />
-            <div className="w-full text-center sm:text-left">
-              <h3 className="text-2xl font-bold text-[#bb3b2b]">Salade Antoinaise</h3>
-              <p className="text-gray-600 text-lg">
-                Salade compos&eacute;e de l&eacute;gumes frais, &oelig;uf, sauce onctueuse et morceaux de viandes.
-              </p>
-              <div className="flex justify-between items-center mt-2">
-                <span className="bg-[#bb3b2b] text-white px-3 py-1 rounded-full font-bold">1500 FCFA</span>
-                <div className="flex text-2xl">{renderStars(3, 5)}</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Item 4: Tortilla de Antonio */}
-          <div className="flex flex-col sm:flex-row bg-cream p-4 rounded-lg w-full items-center">
-            <Image
-              src="/assets/images/foodneuf.jpg"
-              alt="Tortilla de Antonio"
-              width={160}
-              height={160}
-              unoptimized
-              className="w-full sm:w-40 h-40 object-cover rounded-lg mb-4 sm:mb-0 sm:mr-4"
-            />
-            <div className="w-full text-center sm:text-left">
-              <h3 className="text-2xl font-bold text-[#bb3b2b]">Tortilla de Antonio</h3>
-              <p className="text-gray-600 text-lg">
-                Omelette aux frites de pomme de terre enrob&eacute;es de sauce et d&apos;herbes.
-              </p>
-              <div className="flex justify-between items-center mt-2">
-                <span className="bg-[#bb3b2b] text-white px-3 py-1 rounded-full font-bold">2500 FCFA</span>
-                <div className="flex text-2xl">{renderStars(5, 5)}</div>
-              </div>
-            </div>
+            {tabs.map(({ id, label }) => (
+              <button
+                key={id}
+                id={`${id}-tab`}
+                type="button"
+                role="tab"
+                aria-selected={activeSection === id}
+                aria-controls={`${id}-panel`}
+                onClick={() => setActiveSection(id)}
+                className={`rounded-full px-4 py-2.5 text-sm font-bold transition-colors sm:px-6 sm:text-base ${
+                  activeSection === id
+                    ? "bg-cream text-[#8f2d22] shadow-sm"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
         </div>
-      </aside>
 
-      {/* Cocktails */}
-      <aside id="cocktails" className={`mt-8 w-full ${activeSection === 'cocktails' ? '' : 'hidden'}`}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
-          {/* Item 1: Coktail au raisin */}
-          <div className="flex flex-col sm:flex-row bg-cream p-4 rounded-lg w-full items-center">
-            <Image
-              src="/assets/images/coktail-raisin.jpg" // Renommé sans espace !
-              alt="Coktail au raisin"
-              width={160}
-              height={160}
-              unoptimized
-              className="w-full sm:w-40 h-40 object-cover rounded-lg mb-4 sm:mb-0 sm:mr-4"
-            />
-            <div className="w-full text-center sm:text-left">
-              <h3 className="text-2xl font-bold text-[#bb3b2b]">Coktail au raisin</h3>
-              <p className="text-gray-600 text-lg">
-                Un m&eacute;lange rafra&icirc;chissant de raisin frais, de jus d&apos;orange et de menthe.
-              </p>
-              <div className="flex justify-between items-center mt-2">
-                <span className="bg-[#bb3b2b] text-white px-3 py-1 rounded-full font-bold">2000 FCFA</span>
-                <div className="flex text-2xl">{renderStars(5, 5)}</div>
+        <div
+          id={`${activeSection}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${activeSection}-tab`}
+          className="grid gap-4 md:grid-cols-2 md:gap-5"
+        >
+          {items.map(({ name, description, price, image, rating }) => (
+            <article
+              key={name}
+              className="group flex min-w-0 items-center gap-4 rounded-2xl border border-white/50 bg-cream p-3.5 text-[#221e22] shadow-[0_12px_30px_rgba(70,20,12,0.12)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(70,20,12,0.2)] sm:gap-5 sm:p-4"
+            >
+              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-[#f0e9dd] sm:h-28 sm:w-28">
+                <Image
+                  src={image}
+                  alt={name}
+                  width={160}
+                  height={160}
+                  sizes="(max-width: 640px) 96px, 112px"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-            </div>
-          </div>
 
-          {/* Item 2: Coktail à l'ananas */}
-          <div className="flex flex-col sm:flex-row bg-cream p-4 rounded-lg w-full items-center">
-            <Image
-              src="/assets/images/ananas.jpg"
-              alt="Coktail à l'ananas"
-              width={160}
-              height={160}
-              unoptimized
-              className="w-full sm:w-40 h-40 object-cover rounded-lg mb-4 sm:mb-0 sm:mr-4"
-            />
-            <div className="w-full text-center sm:text-left">
-              <h3 className="text-2xl font-bold text-[#bb3b2b]">Coktail &agrave; l&apos;ananas</h3>
-              <p className="text-gray-600 text-lg">
-                Un cocktail tropical rafra&icirc;chissant &agrave; base d&apos;ananas frais.
-              </p>
-              <div className="flex justify-between items-center mt-2">
-                <span className="bg-[#bb3b2b] text-white px-3 py-1 rounded-full font-bold">2000 FCFA</span>
-                <div className="flex text-2xl">{renderStars(4, 5)}</div>
+              <div className="flex min-w-0 flex-1 flex-col self-stretch py-1">
+                <h3 className="text-lg font-extrabold leading-tight text-[#8f2d22] sm:text-xl">
+                  {name}
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-sm leading-5 text-[#625b56]">
+                  {description}
+                </p>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-3">
+                  <span className="rounded-full bg-[#bb3b2b] px-3.5 py-1.5 text-sm font-extrabold text-white">
+                    {price}
+                  </span>
+                  <span
+                    className="whitespace-nowrap text-lg tracking-[0.08em] text-[#bb3b2b]"
+                    aria-label={`Note : ${rating} sur 5`}
+                  >
+                    <span aria-hidden="true">
+                      {"★".repeat(rating)}
+                      <span className="text-[#d6cec7]">
+                        {"☆".repeat(5 - rating)}
+                      </span>
+                    </span>
+                  </span>
+                </div>
               </div>
-            </div>
-          </div>
-
-          {/* Item 3: Coktail à la pastèque */}
-          <div className="flex flex-col sm:flex-row bg-cream p-4 rounded-lg w-full items-center">
-            <Image
-              src="/assets/images/pasteque.jpg"
-              alt="Coktail à la pastèque"
-              width={160}
-              height={160}
-              unoptimized
-              className="w-full sm:w-40 h-40 object-cover rounded-lg mb-4 sm:mb-0 sm:mr-4"
-            />
-            <div className="w-full text-center sm:text-left">
-              <h3 className="text-2xl font-bold text-[#bb3b2b]">Coktail &agrave; la past&egrave;que</h3>
-              <p className="text-gray-600 text-lg">
-                Un cocktail frais et l&eacute;ger, pr&eacute;par&eacute; avec de la past&egrave;que juteuse.
-              </p>
-              <div className="flex justify-between items-center mt-2">
-                <span className="bg-[#bb3b2b] text-white px-3 py-1 rounded-full font-bold">1500 FCFA</span>
-                <div className="flex text-2xl">{renderStars(3, 5)}</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Item 4: Coktail à base de fraise */}
-          <div className="flex flex-col sm:flex-row bg-cream p-4 rounded-lg w-full items-center">
-            <Image
-              src="/assets/images/coktail.jpg"
-              alt="Coktail à base de fraise"
-              width={160}
-              height={160}
-              unoptimized
-              className="w-full sm:w-40 h-40 object-cover rounded-lg mb-4 sm:mb-0 sm:mr-4"
-            />
-            <div className="w-full text-center sm:text-left">
-              <h3 className="text-2xl font-bold text-[#bb3b2b]">Coktail &agrave; base de fraise</h3>
-              <p className="text-gray-600 text-lg">
-                Un d&eacute;licieux m&eacute;lange de fraises fra&icirc;ches et de jus de fruits.
-              </p>
-              <div className="flex justify-between items-center mt-2">
-                <span className="bg-[#bb3b2b] text-white px-3 py-1 rounded-full font-bold">2500 FCFA</span>
-                <div className="flex text-2xl">{renderStars(5, 5)}</div>
-              </div>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
-      </aside>
+      </div>
     </section>
   );
 };

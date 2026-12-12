@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import MenuHeroSection from '../components/MenuHeroSection';
 import MenuCategoryNav from '../components/MenuCategoryNav';
 import MenuCategorySection from '../components/MenuCategorySection';
@@ -8,19 +8,17 @@ import { menuData, MenuItem } from '../data/menuData';
 
 const MenuPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('all');
-  // Correction pour l'avertissement 'cart' is assigned a value but never used.
   const [, setCart] = useState<MenuItem[]>([]);
 
-  // Fonction appelée lorsque l'utilisateur sélectionne une catégorie dans la barre de navigation
   const handleSelectCategory = (category: string) => {
     setActiveCategory(category);
-    // Si ce n'est pas 'all', défilement doux vers la section de la catégorie
-    if (category !== 'all') {
-      document.getElementById(category)?.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
-  // Fonction pour ajouter un article au panier
+  useEffect(() => {
+    const targetId = activeCategory === 'all' ? 'menu-content' : activeCategory;
+    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [activeCategory]);
+
   const handleAddToCart = (item: MenuItem) => {
     setCart((prevCart) => [...prevCart, item]);
     console.log(`Article ajouté au panier : ${item.name}`);
@@ -37,24 +35,12 @@ const MenuPage: React.FC = () => {
     <>
       <MenuHeroSection />
 
-      {/* Barre de navigation des catégories */}
       <MenuCategoryNav onSelectCategory={handleSelectCategory} activeCategory={activeCategory} />
 
-      <main className="container mx-auto px-4 py-12">
-        {activeCategory === 'all' ? (
-          categoriesToRender.map(category => (
-            <MenuCategorySection
-              key={category.id}
-              id={category.id}
-              title={category.title}
-              items={category.data}
-              onAddToCart={handleAddToCart}
-            />
-          ))
-        ) : (
-          categoriesToRender
-            .filter(cat => cat.id === activeCategory)
-            .map(category => (
+      <div id="menu-content" className="scroll-mt-20 bg-[#fffaf3] px-5 py-12 sm:px-8 md:py-16">
+        <div className="mx-auto max-w-[1280px]">
+          {activeCategory === 'all' ? (
+            categoriesToRender.map(category => (
               <MenuCategorySection
                 key={category.id}
                 id={category.id}
@@ -63,8 +49,21 @@ const MenuPage: React.FC = () => {
                 onAddToCart={handleAddToCart}
               />
             ))
-        )}
-      </main>
+          ) : (
+            categoriesToRender
+              .filter(cat => cat.id === activeCategory)
+              .map(category => (
+                <MenuCategorySection
+                  key={category.id}
+                  id={category.id}
+                  title={category.title}
+                  items={category.data}
+                  onAddToCart={handleAddToCart}
+                />
+              ))
+          )}
+        </div>
+      </div>
     </>
   );
 };
